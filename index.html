@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Side-by-side algorithm duel arena comparing pathfinding and sorting algorithms in real time." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <title>PRISM — Algorithm Duel Arena</title>
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <div class="chassis">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot-te"></span>
+        <div>
+          <div class="brand-name">PRISM <span class="badge">OP-ALGO</span></div>
+          <div class="brand-sub">Head-to-Head Algorithm &amp; Data Structure Arena</div>
+        </div>
+      </div>
+      <div class="mode-switch">
+        <button class="sw-btn active" id="modePath">PATHFINDING DUEL</button>
+        <button class="sw-btn" id="modeSort">SORTING DUEL</button>
+      </div>
+    </header>
+
+    <section class="controls-bar">
+      <div class="algo-pick">
+        <span class="dot a"></span>
+        <select id="algoA"></select>
+        <span class="vs">VS</span>
+        <span class="dot b"></span>
+        <select id="algoB"></select>
+      </div>
+      <div class="action-btns">
+        <label class="spd">SPD <input id="speed" type="range" min="1" max="10" value="7" /></label>
+        <button class="hw-btn" id="genBtn">NEW MAZE</button>
+        <button class="hw-btn" id="clearBtn">CLEAR</button>
+        <button class="hw-btn run" id="runBtn">▶ RACE</button>
+      </div>
+    </section>
+
+    <section class="winner-bar" id="winnerBar">DRAW WALLS ON EITHER GRID OR PRESS RACE TO START THE DUEL</section>
+
+    <main class="arena">
+      <div class="lane">
+        <div class="lane-head">
+          <span><i class="dot a"></i><strong id="labelA">A* SEARCH</strong></span>
+          <span class="mono" id="statA">STEPS 0 · PATH 0 · MEM 0</span>
+        </div>
+        <canvas id="canvasA" width="520" height="360"></canvas>
+      </div>
+      <div class="lane">
+        <div class="lane-head">
+          <span><i class="dot b"></i><strong id="labelB">DIJKSTRA</strong></span>
+          <span class="mono" id="statB">STEPS 0 · PATH 0 · MEM 0</span>
+        </div>
+        <canvas id="canvasB" width="520" height="360"></canvas>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
