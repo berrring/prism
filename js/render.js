@@ -14,7 +14,7 @@ export function drawGrid(canvas, grid, visited, path, color) {
     }
   }
 
-  ctx.fillStyle = color + '33';
+  ctx.fillStyle = color + '35';
   for (const [x, y] of visited) ctx.fillRect(x * cw + 1, y * ch + 1, cw - 2, ch - 2);
 
   if (path.length > 1) {
@@ -28,9 +28,9 @@ export function drawGrid(canvas, grid, visited, path, color) {
   }
 
   ctx.fillStyle = '#15803D';
-  ctx.fillRect(START[0] * cw + 3, START[1] * ch + 3, cw - 6, ch - 6);
+  ctx.fillRect(START[0] * cw + 2, START[1] * ch + 2, cw - 4, ch - 4);
   ctx.fillStyle = '#DC2626';
-  ctx.fillRect(GOAL[0] * cw + 3, GOAL[1] * ch + 3, cw - 6, ch - 6);
+  ctx.fillRect(GOAL[0] * cw + 2, GOAL[1] * ch + 2, cw - 4, ch - 4);
 }
 
 export function drawBars(canvas, frame, color) {
