@@ -92,18 +92,19 @@ function race() {
 }
 
 [cA, cB].forEach((c) => {
-  const toggleWall = (e) => {
+  c.addEventListener('contextmenu', (e) => e.preventDefault());
+  const paint = (e) => {
     if (mode !== 'path' || (!e.buttons && e.type !== 'pointerdown')) return;
     const r = c.getBoundingClientRect();
     const x = Math.floor(((e.clientX - r.left) / r.width) * COLS);
     const y = Math.floor(((e.clientY - r.top) / r.height) * ROWS);
     if (x < 0 || x >= COLS || y < 0 || y >= ROWS) return;
     if ((x === START[0] && y === START[1]) || (x === GOAL[0] && y === GOAL[1])) return;
-    grid[y][x] = 1;
+    grid[y][x] = e.buttons === 2 ? 0 : 1;
     drawIdle();
   };
-  c.addEventListener('pointerdown', toggleWall);
-  c.addEventListener('pointermove', toggleWall);
+  c.addEventListener('pointerdown', paint);
+  c.addEventListener('pointermove', paint);
 });
 
 document.getElementById('modePath').onclick = () => {
