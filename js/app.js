@@ -134,3 +134,4 @@ document.getElementById('runBtn').onclick = race;
 generateMaze(grid);
 populateSelects();
 drawIdle();
+setTimeout(race, 350);
